@@ -1,0 +1,7 @@
+-- migration command
+dotnet ef migrations add <MigrationName> --สร้างไฟล์ Migration ใหม่
+dotnet ef database update	อัปเดตฐานข้อมูลตาม Migration ล่าสุด
+dotnet ef migrations remove	ลบ Migration ล่าสุดที่ยังไม่ได้ใช้
+dotnet ef migrations script	สร้างสคริปต์ SQL จาก Migration
+dotnet ef database drop	ลบฐานข้อมูลทิ้ง
+dotnet ef dbcontext scaffold ...	สร้าง DbContext จากฐานข้อมูลที่มีอยู่
