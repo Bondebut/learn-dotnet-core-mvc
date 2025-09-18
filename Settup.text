@@ -1,0 +1,47 @@
+# Cheat Sheet: .NET Core Commands from Project Start to Database Migration
+
+## 1. สร้างโปรเจกต์ (Create Project)
+คำสั่งนี้ใช้สำหรับสร้างโปรเจกต์ ASP.NET Core MVC ใหม่ทั้งหมดในโฟลเดอร์ชื่อ `MyMvcApp`
+```bash
+dotnet new mvc -o MyMvcApp
+```
+
+## 2. เข้าไปในโฟลเดอร์โปรเจกต์ (Navigate into Project)
+หลังจากสร้างเสร็จ เราต้องเข้าไปทำงานในโฟลเดอร์นั้น
+```bash
+cd MyMvcApp
+```
+
+## 3. รันโปรเจกต์เพื่อทดสอบ (Run with Hot Reload)
+คำสั่งนี้ใช้สำหรับรันเว็บเซิร์ฟเวอร์เพื่อการพัฒนา โดยจะคอยตรวจจับการเปลี่ยนแปลงของโค้ดและอัปเดตเว็บให้ทันที
+```bash
+dotnet watch
+```
+
+## 4. ติดตั้ง EF Core Tool (Install EF Core CLI)
+คำสั่งนี้เป็นการติดตั้งเครื่องมือ Entity Framework Core แบบ Global (ทำครั้งเดียวในเครื่อง) เพื่อให้เราสามารถใช้คำสั่ง `dotnet ef` ได้
+```bash
+dotnet tool install --global dotnet-ef
+```
+
+## 5. ติดตั้ง NuGet Packages ที่จำเป็น
+คำสั่งเหล่านี้ใช้สำหรับเพิ่ม Library ที่จำเป็นสำหรับ Entity Framework Core และการเชื่อมต่อ SQL Server
+```bash
+# Package หลักสำหรับเชื่อมต่อ SQL Server
+dotnet add package Microsoft.EntityFrameworkCore.SqlServer
+
+# Package ที่จำเป็นเพื่อให้ EF Core Tool ทำงานกับโปรเจกต์ได้
+dotnet add package Microsoft.EntityFrameworkCore.Design
+```
+
+## 6. สร้าง Migration (Create Migration)
+หลังจากสร้าง `DbContext` และ Model Class เสร็จแล้ว คำสั่งนี้จะอ่านโค้ดเพื่อสร้าง "พิมพ์เขียว" สำหรับการสร้างตารางในฐานข้อมูล
+```bash
+dotnet ef migrations add InitialCreate
+```
+
+## 7. อัปเดตฐานข้อมูล (Apply Migration to Database)
+คำสั่งสุดท้ายนี้จะนำพิมพ์เขียว (Migration) จากขั้นตอนที่แล้ว ไปสร้างเป็นตารางจริงๆ ในฐานข้อมูล SQL Server
+```bash
+dotnet ef database update
+```
